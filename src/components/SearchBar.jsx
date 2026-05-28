@@ -6,9 +6,7 @@ function SearchBar({ onSearch }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!city) return;
-
+    if (!city.trim()) return;
     onSearch(city);
     setCity("");
   };
@@ -16,20 +14,21 @@ function SearchBar({ onSearch }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-xl backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-2 flex items-center shadow-2xl"
+      className="w-full max-w-xl backdrop-blur-xl bg-white/5 border border-white/10 rounded-full p-1 flex items-center shadow-2xl focus-within:border-white/30 focus-within:bg-white/10 transition-all duration-300 group"
     >
       <input
         type="text"
         placeholder="Buscar cidade..."
         value={city}
         onChange={(e) => setCity(e.target.value)}
-        className="flex-1 bg-transparent outline-none text-white px-4 py-3 placeholder:text-gray-300"
+        className="flex-1 bg-transparent outline-none text-white px-5 py-2.5 placeholder:text-white/40 font-light text-base"
       />
 
       <button
-        className="bg-white/20 hover:bg-white/30 transition p-3 rounded-2xl text-white"
+        type="submit"
+        className="bg-white/10 group-hover:bg-white/20 transition-all duration-300 p-3 rounded-full text-white shadow-lg flex items-center justify-center active:scale-95"
       >
-        <FiSearch size={20} />
+        <FiSearch size={16} />
       </button>
     </form>
   );

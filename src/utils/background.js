@@ -1,21 +1,22 @@
-export const getBackground = (weather) => {
-  switch (weather) {
+export function getBackground(condition) {
+  switch (condition) {
     case "Clear":
-      return "from-blue-500 via-sky-400 to-cyan-300";
+      return "from-[#0f172a] via-[#1e3a8a] to-[#312e81]";
 
     case "Clouds":
-      return "from-slate-700 via-slate-600 to-slate-500";
+      return "from-[#111827] via-[#334155] to-[#1e293b]";
 
     case "Rain":
-      return "from-gray-900 via-slate-800 to-blue-900";
+    case "Drizzle":
+      return "from-[#020617] via-[#0f172a] to-[#1e293b]";
 
     case "Thunderstorm":
-      return "from-black via-gray-900 to-slate-800";
+      return "from-[#020617] via-[#111827] to-black";
 
     case "Snow":
-      return "from-slate-200 via-slate-300 to-slate-400";
+      return "from-[#334155] via-[#64748b] to-[#94a3b8]";
 
     default:
-      return "from-[#0f172a] via-[#1e293b] to-[#312e81]";
+      return "from-[#020617] via-[#111827] to-[#1e293b]";
   }
-};
+}
